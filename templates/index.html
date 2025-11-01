@@ -1,0 +1,365 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Sentiment Analyzer - Indian Product Reviews{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="hero-title">
+            <i class="fas fa-brain text-primary"></i>
+            AI Sentiment Analyzer
+        </h1>
+        <h2 class="h4 hero-subtitle">
+            Analyze Indian Customer Product Reviews with Artificial Intelligence
+        </h2>
+        <p class="text-muted">
+            Enter a product review below and our AI will classify it as positive, negative, or neutral
+            with confidence scores and detailed analysis.
+        </p>
+    </div>
+
+    <!-- Review Analysis Form -->
+    <div class="review-form">
+        <form id="sentimentForm">
+            <div class="mb-4">
+                <label for="reviewText" class="form-label">
+                    <strong><i class="fas fa-comment-alt"></i> Product Review Text</strong>
+                </label>
+                <textarea 
+                    class="form-control" 
+                    id="reviewText" 
+                    name="review_text" 
+                    rows="4" 
+                    placeholder="Enter your product review here... For example: 'This product is amazing! Great quality and fast delivery. Highly recommended for everyone.'"
+                    required
+                ></textarea>
+                <div class="form-text">
+                    <i class="fas fa-info-circle"></i> 
+                    Enter at least 5 characters. The AI works best with complete sentences.
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="analysisMethod" class="form-label">
+                    <strong><i class="fas fa-cog"></i> Analysis Method</strong>
+                </label>
+                <select class="form-select" id="analysisMethod" name="method">
+                    <option value="best">Best Available (Recommended)</option>
+                    <option value="ml">Machine Learning (Trained Model)</option>
+                    <option value="vader">VADER (Rule-based)</option>
+                </select>
+                <div class="form-text">
+                    <i class="fas fa-lightbulb"></i> 
+                    "Best Available" automatically selects the most confident prediction.
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-analyze btn-lg">
+                    <i class="fas fa-search"></i> Analyze Sentiment
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loadingIndicator">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Analyzing...</span>
+        </div>
+        <p class="mt-3">Analyzing sentiment... Please wait.</p>
+    </div>
+
+    <!-- Results Container -->
+    <div class="result-container" id="resultsContainer">
+        <div class="row">
+            <div class="col-md-8">
+                <h3><i class="fas fa-chart-line"></i> Analysis Results</h3>
+                <div class="mb-3">
+                    <strong>Review:</strong>
+                    <p class="mt-1" id="analyzedReview" style="font-style: italic; background: #f8f9fa; padding: 10px; border-radius: 5px;"></p>
+                </div>
+                <div class="mb-3">
+                    <strong>Sentiment:</strong>
+                    <span class="sentiment-badge" id="sentimentBadge"></span>
+                </div>
+                <div class="mb-3">
+                    <strong>Confidence Level:</strong>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <span id="confidenceText">0%</span>
+                </div>
+                <div class="method-info">
+                    <i class="fas fa-info-circle"></i> Method used: <span id="methodUsed"></span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="probabilities" id="probabilitiesSection">
+                    <h5><i class="fas fa-percentage"></i> Sentiment Probabilities</h5>
+                    <div id="probabilityBars"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample Reviews Section -->
+    <div class="sample-reviews">
+        <h3><i class="fas fa-clipboard-list"></i> Try These Sample Reviews</h3>
+        <p class="text-muted">Click on any sample review below to test the analyzer:</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="sample-review" onclick="fillReview('This product is absolutely fantastic! Worth every rupee spent and amazing quality.')">
+                    <strong>Positive Example:</strong><br>
+                    "This product is absolutely fantastic! Worth every rupee spent and amazing quality."
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sample-review" onclick="fillReview('Very poor quality product. Complete waste of money and time.')">
+                    <strong>Negative Example:</strong><br>
+                    "Very poor quality product. Complete waste of money and time."
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-6">
+                <div class="sample-review" onclick="fillReview('Product is okay but nothing special. Average quality for the price.')">
+                    <strong>Neutral Example:</strong><br>
+                    "Product is okay but nothing special. Average quality for the price."
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sample-review" onclick="fillReview('Excellent service and delivery, highly recommended for everyone in India!')">
+                    <strong>Positive Example:</strong><br>
+                    "Excellent service and delivery, highly recommended for everyone in India!"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="mt-5">
+        <h3><i class="fas fa-star"></i> Key Features</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                    <h5>AI-Powered Analysis</h5>
+                    <p class="text-muted">Advanced machine learning models trained specifically for Indian product reviews.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <i class="fas fa-language fa-3x text-success mb-3"></i>
+                    <h5>Indian Context</h5>
+                    <p class="text-muted">Understands Indian English patterns, expressions, and cultural nuances.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <i class="fas fa-tachometer-alt fa-3x text-warning mb-3"></i>
+                    <h5>Real-time Results</h5>
+                    <p class="text-muted">Instant sentiment analysis with confidence scores and detailed breakdowns.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Form submission handler
+    $('#sentimentForm').on('submit', function(e) {
+        e.preventDefault();
+
+        const reviewText = $('#reviewText').val().trim();
+        const method = $('#analysisMethod').val();
+
+        // Validation
+        if (!reviewText) {
+            alert('Please enter a review to analyze.');
+            return;
+        }
+
+        if (reviewText.length < 5) {
+            alert('Please enter a review with at least 5 characters.');
+            return;
+        }
+
+        // Show loading, hide results
+        $('#loadingIndicator').show();
+        $('#resultsContainer').hide();
+
+        // Make AJAX request
+        $.ajax({
+            url: '/analyze',
+            method: 'POST',
+            data: {
+                review_text: reviewText,
+                method: method
+            },
+            success: function(response) {
+                displayResults(response);
+            },
+            error: function(xhr) {
+                try {
+                    const error = JSON.parse(xhr.responseText);
+                    alert('Error: ' + error.error);
+                } catch (e) {
+                    alert('An error occurred while analyzing the sentiment. Please try again.');
+                }
+            },
+            complete: function() {
+                $('#loadingIndicator').hide();
+            }
+        });
+    });
+});
+
+function fillReview(text) {
+    $('#reviewText').val(text);
+    $('#reviewText').focus();
+
+    // Auto-scroll to form
+    $('html, body').animate({
+        scrollTop: $('#reviewText').offset().top - 100
+    }, 500);
+}
+
+function displayResults(data) {
+    if (data.error) {
+        alert('Error: ' + data.error);
+        return;
+    }
+
+    // Set review text
+    $('#analyzedReview').text(data.review);
+
+    // Set sentiment badge
+    const sentiment = data.sentiment.toLowerCase();
+    const badge = $('#sentimentBadge');
+    badge.removeClass('badge bg-success bg-danger bg-warning');
+    badge.text(data.sentiment.toUpperCase());
+
+    // Set container and badge classes based on sentiment
+    const container = $('#resultsContainer');
+    container.removeClass('result-positive result-negative result-neutral');
+
+    if (sentiment === 'positive') {
+        container.addClass('result-positive');
+        badge.addClass('badge bg-success');
+    } else if (sentiment === 'negative') {
+        container.addClass('result-negative');
+        badge.addClass('badge bg-danger');
+    } else {
+        container.addClass('result-neutral');
+        badge.addClass('badge bg-warning');
+    }
+
+    // Set confidence
+    const confidence = Math.round(data.confidence * 100);
+    $('#confidenceText').text(confidence + '%');
+
+    // Animate confidence bar
+    const confidenceFill = $('#confidenceFill');
+    if (sentiment === 'positive') {
+        confidenceFill.css('background', 'linear-gradient(90deg, #27ae60, #2ecc71)');
+    } else if (sentiment === 'negative') {
+        confidenceFill.css('background', 'linear-gradient(90deg, #e74c3c, #c0392b)');
+    } else {
+        confidenceFill.css('background', 'linear-gradient(90deg, #f39c12, #e67e22)');
+    }
+
+    confidenceFill.animate({
+        width: confidence + '%'
+    }, 800);
+
+    // Set method used
+    $('#methodUsed').text(data.method);
+
+    // Handle probabilities if available
+    if (data.probabilities) {
+        displayProbabilities(data.probabilities);
+    } else {
+        $('#probabilitiesSection').hide();
+    }
+
+    // Show results with animation
+    container.slideDown(400);
+
+    // Scroll to results
+    $('html, body').animate({
+        scrollTop: container.offset().top - 100
+    }, 500);
+}
+
+function displayProbabilities(probabilities) {
+    const probabilityBars = $('#probabilityBars');
+    probabilityBars.empty();
+
+    for (const [sentiment, probability] of Object.entries(probabilities)) {
+        const percentage = Math.round(probability * 100);
+        const capitalizedSentiment = sentiment.charAt(0).toUpperCase() + sentiment.slice(1);
+
+        let progressClass = 'bg-secondary';
+        if (sentiment === 'positive') progressClass = 'bg-success';
+        else if (sentiment === 'negative') progressClass = 'bg-danger';
+        else if (sentiment === 'neutral') progressClass = 'bg-warning';
+
+        const barHtml = `
+            <div class="prob-bar">
+                <div class="prob-label">${capitalizedSentiment}</div>
+                <div class="progress">
+                    <div class="progress-bar ${progressClass}" role="progressbar" 
+                         style="width: ${percentage}%" aria-valuenow="${percentage}" 
+                         aria-valuemin="0" aria-valuemax="100">
+                        ${percentage}%
+                    </div>
+                </div>
+            </div>
+        `;
+
+        probabilityBars.append(barHtml);
+    }
+
+    $('#probabilitiesSection').show();
+}
+
+// Auto-resize textarea
+$('#reviewText').on('input', function() {
+    this.style.height = 'auto';
+    this.style.height = this.scrollHeight + 'px';
+});
+
+// Add some interactive feedback
+$('#reviewText').on('focus', function() {
+    $(this).parent().addClass('focused');
+}).on('blur', function() {
+    $(this).parent().removeClass('focused');
+});
+
+// Add character counter
+$('#reviewText').on('input', function() {
+    const length = $(this).val().length;
+    const counter = $('#charCounter');
+
+    if (counter.length === 0) {
+        $(this).after('<div id="charCounter" class="form-text text-end"></div>');
+    }
+
+    $('#charCounter').text(`${length} characters`);
+
+    if (length < 5) {
+        $('#charCounter').addClass('text-danger').removeClass('text-success');
+    } else {
+        $('#charCounter').addClass('text-success').removeClass('text-danger');
+    }
+});
+</script>
+{% endblock %}

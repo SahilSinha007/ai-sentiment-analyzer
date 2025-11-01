@@ -1,0 +1,37 @@
+
+# Sample Indian Product Reviews Dataset
+# This file can be used to train custom models or test the system
+# Format: review,sentiment
+
+"This mobile phone is absolutely fantastic! Amazing camera quality and battery life is superb.",positive
+"Excellent product quality and very fast delivery. Highly recommend to everyone.",positive
+"Perfect for Indian weather conditions. AC works amazing in Delhi summers.",positive
+"Outstanding service from seller. Product exactly as described in listing.",positive
+"Great value for money. Best purchase I made this year. Five stars!",positive
+"Amazing build quality and customer support is very responsive.",positive
+"Perfect size for Indian homes. Fits well in our kitchen space.",positive
+"Excellent packaging and product reached safely without any damage.",positive
+"Best product in this price range. My family loves it.",positive
+"Superb performance and user-friendly interface. Totally satisfied with purchase.",positive
+
+"Very poor quality product. Complete waste of hard-earned money.",negative
+"Terrible experience with customer service. Nobody responds to complaints.",negative
+"Product broke within one week of purchase. Very disappointed.",negative
+"Worst online shopping experience ever. Fake product received.",negative
+"Not suitable for Indian conditions at all. Stopped working completely.",negative
+"Poor packaging caused damage during delivery. Seller refused replacement.",negative
+"Overpriced for such low quality materials used.",negative
+"Product does not match description at all. Looks completely different.",negative
+"Very bad experience. Would not recommend to anyone.",negative
+"Cheap quality product. Better options available elsewhere.",negative
+
+"Product is okay but nothing extraordinary. Average for this price.",neutral
+"Decent quality but delivery took much longer than promised.",neutral
+"Product works fine but instructions could be clearer.",neutral
+"Average experience overall. Neither good nor bad.",neutral
+"Product as described but expected better quality at this price.",neutral
+"Okay product but customer service response could be improved.",neutral
+"Acceptable quality for the price range. Nothing special though.",neutral
+"Product works but design could be much better.",neutral
+"Average build quality. Product serves basic purpose only.",neutral
+"Decent product but availability of spare parts is unclear.",neutral

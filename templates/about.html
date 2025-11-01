@@ -1,0 +1,343 @@
+
+{% extends "base.html" %}
+
+{% block title %}About - AI Sentiment Analyzer{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <!-- Header -->
+    <div class="hero-section">
+        <h1 class="hero-title">
+            <i class="fas fa-info-circle text-primary"></i>
+            About This Project
+        </h1>
+        <p class="hero-subtitle">
+            AI-Powered Sentiment Analysis for Indian Customer Product Reviews
+        </p>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h2><i class="fas fa-project-diagram"></i> Project Overview</h2>
+            <p class="lead">
+                This AI Sentiment Analyzer is specifically designed to analyze product reviews from Indian customers, 
+                understanding the unique linguistic patterns and cultural expressions commonly used in Indian English.
+            </p>
+            <p>
+                Built as a comprehensive project for B.Tech Computer Engineering students, this application demonstrates 
+                the practical implementation of Natural Language Processing (NLP), Machine Learning, and Web Development 
+                technologies in solving real-world problems.
+            </p>
+        </div>
+        <div class="col-lg-4">
+            <div class="text-center p-4" style="background: #f8f9fa; border-radius: 15px;">
+                <i class="fas fa-graduation-cap fa-4x text-primary mb-3"></i>
+                <h4>Educational Project</h4>
+                <p class="text-muted">Designed by Sahil Sinha & Manan Jain (NMIMS Indore B.Tech CE) </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Features -->
+    <div class="mb-5">
+        <h2><i class="fas fa-cogs"></i> Technical Features</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h5><i class="fas fa-brain text-primary"></i> Machine Learning Models</h5>
+                        <ul>
+                            <li>Naive Bayes Classifier</li>
+                            <li>Logistic Regression</li>
+                            <li>Random Forest Classifier</li>
+                            <li>VADER Sentiment Analyzer</li>
+                        </ul>
+                        <p class="text-muted">
+                            Multiple models are trained and the best performing one is automatically selected.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h5><i class="fas fa-language text-success"></i> Indian Context Processing</h5>
+                        <ul>
+                            <li>Indian English contractions</li>
+                            <li>Cultural expressions</li>
+                            <li>Regional linguistic patterns</li>
+                            <li>Context-aware preprocessing</li>
+                        </ul>
+                        <p class="text-muted">
+                            Specially tuned for understanding Indian customer review patterns.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="mb-5">
+        <h2><i class="fas fa-layer-group"></i> Technology Stack</h2>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fab fa-python fa-3x text-warning mb-2"></i>
+                    <h5>Python</h5>
+                    <p class="text-muted small">Core programming language</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fas fa-flask fa-3x text-danger mb-2"></i>
+                    <h5>Flask</h5>
+                    <p class="text-muted small">Web framework</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fas fa-robot fa-3x text-primary mb-2"></i>
+                    <h5>Scikit-learn</h5>
+                    <p class="text-muted small">Machine learning library</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fab fa-html5 fa-3x text-info mb-2"></i>
+                    <h5>HTML/CSS/JS</h5>
+                    <p class="text-muted small">Frontend technologies</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fas fa-chart-bar fa-3x text-success mb-2"></i>
+                    <h5>NLTK</h5>
+                    <p class="text-muted small">Natural language processing</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fas fa-table fa-3x text-secondary mb-2"></i>
+                    <h5>Pandas</h5>
+                    <p class="text-muted small">Data manipulation</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fab fa-bootstrap fa-3x text-purple mb-2"></i>
+                    <h5>Bootstrap</h5>
+                    <p class="text-muted small">UI framework</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-3">
+                    <i class="fab fa-js-square fa-3x text-warning mb-2"></i>
+                    <h5>jQuery</h5>
+                    <p class="text-muted small">JavaScript library</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="mb-5">
+        <h2><i class="fas fa-flow-chart"></i> How It Works</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h4>1. Data Preprocessing</h4>
+                <ul>
+                    <li>Text cleaning and normalization</li>
+                    <li>Handling Indian English contractions</li>
+                    <li>Removing noise and special characters</li>
+                    <li>Tokenization and stemming</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h4>2. Feature Extraction</h4>
+                <ul>
+                    <li>TF-IDF vectorization</li>
+                    <li>N-gram features</li>
+                    <li>Sentiment lexicon scoring</li>
+                    <li>Context-aware feature selection</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <h4>3. Model Training</h4>
+                <ul>
+                    <li>Multiple classifier training</li>
+                    <li>Cross-validation</li>
+                    <li>Hyperparameter optimization</li>
+                    <li>Best model selection</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h4>4. Prediction & Analysis</h4>
+                <ul>
+                    <li>Real-time sentiment classification</li>
+                    <li>Confidence score calculation</li>
+                    <li>Probability distribution</li>
+                    <li>Method comparison</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dataset Information -->
+    <div class="mb-5">
+        <h2><i class="fas fa-database"></i> Dataset & Training</h2>
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle"></i> Training Data</h5>
+            <p class="mb-2">
+                The model is trained on carefully curated Indian product review data that includes:
+            </p>
+            <ul class="mb-2">
+                <li><strong>Positive Reviews:</strong> Expressing satisfaction, quality appreciation, value for money</li>
+                <li><strong>Negative Reviews:</strong> Complaints about quality, service, or product issues</li>
+                <li><strong>Neutral Reviews:</strong> Balanced opinions with mixed feelings</li>
+            </ul>
+            <p class="mb-0">
+                <strong>Indian Context:</strong> Reviews include cultural references, Indian English expressions, 
+                and context-specific terminology commonly used by Indian customers.
+            </p>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="mb-5">
+        <h2><i class="fas fa-chart-line"></i> Model Performance</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card border-success">
+                    <div class="card-body text-center">
+                        <h3 class="text-success">85%+</h3>
+                        <h5>Accuracy</h5>
+                        <p class="text-muted small">Average across all models</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-primary">
+                    <div class="card-body text-center">
+                        <h3 class="text-primary">3 Classes</h3>
+                        <h5>Classification</h5>
+                        <p class="text-muted small">Positive, Negative, Neutral</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-warning">
+                    <div class="card-body text-center">
+                        <h3 class="text-warning">Real-time</h3>
+                        <h5>Processing</h5>
+                        <p class="text-muted small">Instant analysis results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Future Enhancements -->
+    <div class="mb-5">
+        <h2><i class="fas fa-rocket"></i> Future Enhancements</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Planned Features</h5>
+                <ul>
+                    <li>Support for Hindi and regional languages</li>
+                    <li>Advanced deep learning models (BERT, RoBERTa)</li>
+                    <li>Real-time learning and model updates</li>
+                    <li>Aspect-based sentiment analysis</li>
+                    <li>Emotion detection beyond sentiment</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Technical Improvements</h5>
+                <ul>
+                    <li>Model deployment optimization</li>
+                    <li>Database integration for data storage</li>
+                    <li>API endpoints for external integration</li>
+                    <li>Batch processing capabilities</li>
+                    <li>Advanced visualization dashboards</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Information -->
+    <div class="mb-5">
+        <h2><i class="fas fa-user-graduate"></i> Project Context</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5><i class="fas fa-university text-primary"></i> Academic Project</h5>
+                <p>
+                    This project was developed as part of the B.Tech Computer Engineering curriculum at NMIMS Indore, 
+                    demonstrating practical application of artificial intelligence and machine learning concepts in 
+                    solving real-world problems.
+                </p>
+                <p class="mb-0">
+                    <strong>Target Audience:</strong> Engineering students, developers learning NLP, and anyone interested 
+                    in sentiment analysis applications for e-commerce and customer feedback analysis.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Instructions -->
+    <div class="mb-5">
+        <h2><i class="fas fa-question-circle"></i> How to Use</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Step 1: Enter Review</h5>
+                <p class="text-muted">
+                    Type or paste a product review in the text area. The system works best with 
+                    complete sentences and at least 5 characters.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5>Step 2: Choose Method</h5>
+                <p class="text-muted">
+                    Select an analysis method. "Best Available" is recommended as it automatically 
+                    chooses the most confident prediction.
+                </p>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <h5>Step 3: Analyze</h5>
+                <p class="text-muted">
+                    Click the "Analyze Sentiment" button and wait for the AI to process your review 
+                    and provide detailed results.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5>Step 4: Interpret Results</h5>
+                <p class="text-muted">
+                    Review the sentiment classification, confidence score, and probability breakdown 
+                    to understand the analysis results.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact/Support -->
+    <div class="text-center">
+        <h2><i class="fas fa-envelope"></i> Questions or Suggestions?</h2>
+        <p class="lead">
+            This project is open for educational use and improvements. Feel free to explore the code 
+            and adapt it for your own learning and projects.
+        </p>
+        <div class="mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-arrow-left"></i> Back to Analyzer
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
